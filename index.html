@@ -3,342 +3,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070b13">
-<title>Gitflux — GitHub CLI Assistant for Termux &amp; Linux | 35+ Git Operations</title>
+<meta name="theme-color" content="#0d1117">
+<title>Gitflux — GitHub CLI Assistant for Termux &amp; Linux</title>
 <meta name="description" content="Gitflux is a GitHub CLI assistant for Termux and Linux — deploy, back up, and manage repos with a single command. 35+ features, strict input validation, sensitive-file guard, bilingual EN/ID.">
-<meta property="og:title" content="Gitflux — GitHub CLI Assistant for Termux &amp; Linux">
-<meta property="og:description" content="Deploy, back up, and manage repos with a single command. 35+ Git operations for Termux, Linux and macOS.">
-<meta property="og:image" content="https://raw.githubusercontent.com/AhriDeValiente/Gitflux/main/thumb/icon.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237cc0ff'/%3E%3Cstop offset='1' stop-color='%231e56e8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='62' height='62' rx='15' fill='%230a0f1c' stroke='%233f8cff' stroke-opacity='.55' stroke-width='2'/%3E%3Cpath d='M45.5 19.5 32 11.7 14.5 21.8 14.5 42.2 32 52.3 45.5 44.5' fill='none' stroke='url(%23g)' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M27 27.6h14v-6.4L54.5 32 41 42.8v-6.4H27z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1117'/%3E%3Cpath d='M45.5 19.5 32 11.7 14.5 21.8 14.5 42.2 32 52.3 45.5 44.5' fill='none' stroke='%232ea043' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M27 27.6h14v-6.4L54.5 32 41 42.8v-6.4H27z' fill='%232ea043'/%3E%3C/svg%3E">
 <style>
-:root{
-  --bg:#070b13; --bg2:#0a101c; --surface:#0d1524; --overlay:#111b2e;
-  --blue:#3f8cff; --blue-deep:#1e56e8; --sky:#7cc0ff;
-  --amber:#f0b429; --purple:#a78bfa; --green:#3fb950; --red:#f85149; --cyan:#39c5cf; --magenta:#e879f9;
-  --text:#e6edf7; --muted:#93a4bd; --line:rgba(124,160,220,.16);
-  --mono:ui-monospace,"JetBrains Mono","Fira Code","Cascadia Code",Consolas,"Liberation Mono",monospace;
-  --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --head-h:110px;
+:root {
+  /* Developer / GitHub Dark Palette */
+  --bg: #0d1117;
+  --bg-alt: #161b22;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --text-muted: #8b949e;
+  --text-bright: #f0f6fc;
+  --accent: #2ea043; /* Green */
+  --accent-hover: #238636;
+  --blue: #58a6ff;
+  --blue-bg: rgba(56, 139, 253, 0.1);
+  --blue-border: rgba(56, 139, 253, 0.4);
+  --amber: #d29922;
+  --red: #f85149;
+  
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --head-h: 64px;
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scrollbar-color:#2f6fd0 #0a0f1c;scrollbar-width:thin}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
-::selection{background:rgba(63,140,255,.35)}
-:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:6px}
-::-webkit-scrollbar{width:10px;height:8px}
-::-webkit-scrollbar-track{background:#0a0f1c}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2b6cb8,#1d4ed8);border-radius:8px;border:2px solid #0a0f1c}
-::-webkit-scrollbar-thumb:hover{background:#3f8cff}
-a{color:var(--sky);text-decoration:none}
-code{font-family:var(--mono);font-size:.86em;background:rgba(124,160,220,.12);border:1px solid rgba(124,160,220,.16);padding:.08em .38em;border-radius:6px;color:#9ecbff;word-break:break-word}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-main{padding-top:var(--head-h)}
-section{scroll-margin-top:calc(var(--head-h) + 14px)}
 
-/* ---------- layered background ---------- */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
-.aurora{position:absolute;border-radius:50%;filter:blur(64px);opacity:.55;will-change:transform}
-.a1{width:62vw;height:62vw;min-width:420px;min-height:420px;top:-16%;left:-12%;background:radial-gradient(circle,rgba(30,86,232,.38),transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
-.a2{width:52vw;height:52vw;min-width:360px;min-height:360px;top:22%;right:-14%;background:radial-gradient(circle,rgba(139,92,246,.24),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
-.a3{width:56vw;height:56vw;min-width:380px;min-height:380px;bottom:-22%;left:16%;background:radial-gradient(circle,rgba(57,197,207,.15),transparent 65%);animation:drift3 38s ease-in-out infinite alternate}
-@keyframes drift1{to{transform:translate(50px,36px) scale(1.06)}}
-@keyframes drift2{to{transform:translate(-44px,-30px) scale(1.08)}}
-@keyframes drift3{to{transform:translate(36px,-40px) scale(1.05)}}
-.gridlay{position:absolute;inset:0;background-image:linear-gradient(rgba(124,160,220,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(124,160,220,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 28%,transparent 76%);mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 28%,transparent 76%)}
-.grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
-
-/* ---------- logo (inline SVG, no white tile) ---------- */
-.logo-svg{display:block;width:100%;height:100%}
-.brand-logo{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 7px rgba(63,140,255,.45));transition:filter .3s}
-.brand:hover .brand-logo{filter:drop-shadow(0 0 11px rgba(63,140,255,.7))}
-.hero-logo{position:relative;width:132px;height:132px;margin:0 auto 26px;animation:float 7s ease-in-out infinite}
-.hero-logo::before{content:"";position:absolute;inset:-36px;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(63,140,255,.30) 0%,rgba(63,140,255,.10) 45%,transparent 70%);animation:halo 5s ease-in-out infinite}
-.hero-logo .logo-svg{filter:drop-shadow(0 0 10px rgba(63,140,255,.55)) drop-shadow(0 0 34px rgba(30,86,232,.30))}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes halo{0%,100%{opacity:.7;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
-.foot-logo{width:22px;height:22px;display:inline-block;vertical-align:-5px;margin-right:6px;filter:drop-shadow(0 0 5px rgba(63,140,255,.4))}
-
-/* ---------- header ---------- */
-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,11,19,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.head-in{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:12px 20px;max-width:1080px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
-.brand-name{font-size:21px;font-weight:800;letter-spacing:.2px;color:#3f8cff;background:linear-gradient(90deg,#7cc0ff,#3f8cff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.ver{background:#4d9fff;color:#061224;font-weight:800;font-size:12px;padding:4px 9px;border-radius:8px;letter-spacing:.4px}
-nav{display:flex;align-items:center;gap:2px;flex-basis:100%;order:2;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-nav::-webkit-scrollbar{height:4px}
-nav a{color:var(--muted);font-size:14px;font-weight:600;padding:7px 11px;border-radius:8px;white-space:nowrap;transition:color .2s,background .2s}
-nav a:hover{color:var(--text);background:rgba(124,160,220,.1)}
-nav a.active{color:var(--sky);background:rgba(63,140,255,.14)}
-nav a.nav-cta{color:#57d364}
-.nav-sep{width:1px;height:18px;background:var(--line);margin:0 6px;flex:none}
-@media(min-width:861px){nav{flex-basis:auto;order:0;overflow:visible;padding-bottom:0}}
-
-/* ---------- hero ---------- */
-.hero{padding:52px 0 44px;text-align:center}
-.hero>*{animation:rise .7s ease both}
-.hero-logo-wrap{animation-delay:.05s}
-.wordmark{animation-delay:.15s}
-.tagline{animation-delay:.25s}
-.cta-row{animation-delay:.35s}
-.badges{animation-delay:.45s}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.wordmark{font-size:clamp(46px,9vw,78px);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:16px}
-.wordmark .git{color:#f0b429;background:linear-gradient(180deg,#ffd75e,#f0a020);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.wordmark .flux{color:#a78bfa;background:linear-gradient(180deg,#c4b5fd,#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.tagline{color:var(--muted);font-size:clamp(16px,2.4vw,20px);max-width:640px;margin:0 auto 30px}
-.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:12px;font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s,filter .2s}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:linear-gradient(180deg,#2ea043,#238636);color:#fff;box-shadow:0 6px 24px -8px rgba(46,160,67,.55)}
-.btn-primary:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(46,160,67,.65)}
-.btn-ghost{background:rgba(13,21,36,.72);border-color:var(--line);color:var(--text)}
-.btn-ghost:hover{border-color:rgba(63,140,255,.5);transform:translateY(-2px);box-shadow:0 8px 26px -12px rgba(63,140,255,.5)}
-.badges{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:720px;margin:0 auto}
-.badges li{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;background:rgba(13,21,36,.72);border:1px solid var(--line);font-size:13.5px;color:#c4d2e8}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(63,185,80,.8);animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-
-/* ---------- terminal ---------- */
-.terminal-sec{padding:8px 0 56px}
-.term{max-width:760px;margin:0 auto;background:rgba(9,14,24,.92);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.7),0 0 40px -18px rgba(63,140,255,.35)}
-.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(17,27,46,.85);border-bottom:1px solid var(--line)}
-.tdot{width:12px;height:12px;border-radius:50%;flex:none}
-.tdot.r{background:#ff5f57}.tdot.y{background:#febc2e}.tdot.g{background:#28c840}
-.term-title{margin-left:8px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-.term-tabs{display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid var(--line);background:rgba(13,21,36,.6)}
-.ttab{font-family:var(--mono);font-size:12px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 13px;cursor:pointer;transition:all .2s}
-.ttab:hover{color:var(--text);border-color:rgba(63,140,255,.45)}
-.ttab.active{color:var(--sky);background:rgba(63,140,255,.14);border-color:rgba(63,140,255,.55);box-shadow:0 0 12px -4px rgba(63,140,255,.6)}
-.treplay{margin-left:auto;font-size:15px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;width:30px;height:28px;cursor:pointer;transition:all .2s}
-.treplay:hover{color:var(--sky);border-color:rgba(63,140,255,.45);transform:rotate(90deg)}
-.term-body{font-family:var(--mono);font-size:13px;line-height:1.75;padding:16px 18px;height:322px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;transition:opacity .3s}
-.term-body.fade{opacity:0}
-.term-body::-webkit-scrollbar{width:8px}
-.tl{min-height:1.2em}
-.prompt{color:var(--green);font-weight:700}
-.cmd{color:var(--text)}
-.caret{display:inline-block;width:8px;height:15px;background:var(--sky);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.out{animation:tin .25s ease}
-@keyframes tin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.tag{font-weight:700}
-.tag.ok{color:var(--green)}.tag.info{color:#58a6ff}
-.tl.head{color:var(--text);font-weight:700}
-.tl.dim{color:#8b9cb8}
-.tl.sep{color:var(--blue);opacity:.85}
-.tl.row{color:#c9d7ee}
-
-/* ---------- sections ---------- */
-.sec{padding:52px 0}
-.sec-h{text-align:center;font-size:clamp(24px,4vw,32px);font-weight:800;margin-bottom:10px}
-.sec-sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 36px;font-size:15.5px}
-.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
-.rv.in{opacity:1;transform:none}
-
-/* features */
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.fcard{--acc:var(--blue);background:rgba(13,21,36,.72);border:1px solid var(--line);border-radius:16px;padding:24px 22px;transition:transform .25s,border-color .25s,box-shadow .25s}
-.fcard:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 12px 36px -16px var(--acc)}
-.fcard:nth-child(1){--acc:#3f8cff}.fcard:nth-child(2){--acc:#3fb950}.fcard:nth-child(3){--acc:#f0b429}.fcard:nth-child(4){--acc:#39c5cf}
-.fcard:nth-child(5){--acc:#a78bfa}.fcard:nth-child(6){--acc:#f85149}.fcard:nth-child(7){--acc:#7cc0ff}.fcard:nth-child(8){--acc:#e879f9}
-.fgrid .rv:nth-child(2){transition-delay:.05s}.fgrid .rv:nth-child(3){transition-delay:.1s}.fgrid .rv:nth-child(4){transition-delay:.15s}
-.fgrid .rv:nth-child(5){transition-delay:.05s}.fgrid .rv:nth-child(6){transition-delay:.1s}.fgrid .rv:nth-child(7){transition-delay:.15s}.fgrid .rv:nth-child(8){transition-delay:.2s}
-.ficon{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:25px;border-radius:12px;background:radial-gradient(circle at 30% 30%,rgba(124,192,255,.14),rgba(13,21,36,.6));border:1px solid var(--line);margin-bottom:15px}
-.fcard h3{font-size:17px;margin-bottom:8px}
-.fcard p{font-size:14px;color:var(--muted)}
-
-/* about */
-.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
-.about-card{background:rgba(13,21,36,.72);border:1px solid var(--line);border-radius:16px;padding:28px}
-.about-card p{color:var(--muted);font-size:15.5px}
-.about-card h3,.who h3{font-size:18px;margin-bottom:14px}
-.who{background:linear-gradient(160deg,rgba(30,86,232,.14),rgba(139,92,246,.10)),rgba(13,21,36,.72);border:1px solid rgba(63,140,255,.3);border-radius:16px;padding:28px}
-.who ul{list-style:none}
-.who li{display:flex;gap:11px;padding:9px 0;color:#c4d2e8;font-size:14.5px;border-bottom:1px dashed rgba(124,160,220,.14)}
-.who li:last-child{border-bottom:none}
-.who li::before{content:"✓";color:var(--green);font-weight:800;flex:none}
-@media(max-width:760px){.about-grid{grid-template-columns:1fr}}
-
-/* changelog */
-.cl-list{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.cl-item{display:flex;gap:14px;align-items:flex-start;background:rgba(13,21,36,.72);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:15px 18px;font-size:14px;color:var(--muted)}
-.cl-item.new{border-left-color:var(--green)}
-.cl-item.fix{border-left-color:var(--amber)}
-.cl-tag{flex:none;min-width:88px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.8px;padding:4px 8px;border-radius:7px;margin-top:2px}
-.cl-tag.new{background:rgba(63,185,80,.15);color:#57d364;border:1px solid rgba(63,185,80,.4)}
-.cl-tag.imp{background:rgba(63,140,255,.14);color:#7cc0ff;border:1px solid rgba(63,140,255,.4)}
-.cl-tag.fix{background:rgba(240,180,41,.14);color:#ffd75e;border:1px solid rgba(240,180,41,.4)}
-.cl-ver{display:inline-block;font-family:var(--mono);font-size:13px;color:var(--sky);background:rgba(63,140,255,.12);border:1px solid rgba(63,140,255,.4);border-radius:999px;padding:4px 14px;margin-bottom:26px}
-.cl-head{text-align:center}
-@media(max-width:560px){.cl-item{flex-direction:column;gap:8px}.cl-tag{min-width:0}}
-
-/* install */
-.install-box{max-width:860px;margin:0 auto}
-.ptoggle{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
-.ptab{font-size:13.5px;font-weight:700;color:var(--muted);background:rgba(13,21,36,.72);border:1px solid var(--line);border-radius:10px;padding:8px 18px;cursor:pointer;transition:all .2s}
-.ptab.active{color:var(--sky);background:rgba(63,140,255,.14);border-color:rgba(63,140,255,.55);box-shadow:0 0 14px -5px rgba(63,140,255,.6)}
-.codebox{position:relative;background:#0a0f1c;border:1px solid rgba(63,140,255,.3);border-radius:14px;box-shadow:0 0 34px -14px rgba(63,140,255,.4)}
-.codebox pre{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#9ecbff;padding:20px;padding-top:48px;overflow-x:auto;white-space:pre}
-.codebox pre::-webkit-scrollbar{height:7px}
-.copy-btn{position:absolute;top:10px;right:10px;font-size:12.5px;font-weight:700;color:var(--sky);background:rgba(63,140,255,.13);border:1px solid rgba(63,140,255,.45);border-radius:9px;padding:6px 14px;cursor:pointer;transition:all .2s}
-.copy-btn:hover{background:rgba(63,140,255,.24)}
-.copy-btn.done{color:#57d364;border-color:rgba(63,185,80,.5);background:rgba(63,185,80,.13)}
-.install-notes{margin-top:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)}
-.install-notes p{padding-left:16px;border-left:2px solid rgba(124,160,220,.25)}
-
-/* footer */
-footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;color:var(--muted);font-size:14px;background:rgba(9,14,24,.6)}
-footer .f-links{margin-bottom:10px}
-footer a{font-weight:600}
-footer a:hover{text-decoration:underline}
-footer .copy{font-size:12.5px;opacity:.75}
-
-@media(max-width:760px){
-  .hero{padding:36px 0 34px}
-  .term-body{height:300px;font-size:12px}
-  .sec{padding:40px 0}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
-@media(min-width:640px){.hero-logo{width:164px;height:164px}}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: var(--font-mono); font-size: 85%; background: rgba(110,118,129,0.4); padding: 0.2em 0.4em; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+.wrap { max-width: 1024px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+main { padding-top: var(--head-h); }
+section { scroll-margin-top: calc(var(--head-h) + 24px); }
+
+/* ---------- BACKGROUND PARALLAX (Subtle Developer Style) ---------- */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); }
+.aurora { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.15; will-change: transform; }
+.a1 { width: 70vw; height: 70vw; min-width: 500px; min-height: 500px; top: -15%; left: -10%; background: radial-gradient(circle, rgba(46,160,67,0.6), transparent 60%); animation: drift1 22s ease-in-out infinite alternate; }
+.a2 { width: 60vw; height: 60vw; min-width: 400px; min-height: 400px; top: 25%; right: -15%; background: radial-gradient(circle, rgba(88,166,255,0.4), transparent 60%); animation: drift2 28s ease-in-out infinite alternate; }
+.a3 { width: 50vw; height: 50vw; min-width: 350px; min-height: 350px; bottom: -15%; left: 20%; background: radial-gradient(circle, rgba(210,153,34,0.3), transparent 60%); animation: drift3 34s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(60px, 40px) scale(1.05); } }
+@keyframes drift2 { to { transform: translate(-50px, -40px) scale(1.08); } }
+@keyframes drift3 { to { transform: translate(40px, -50px) scale(1.06); } }
+.gridlay { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 40px 40px; opacity: 0.15; mask-image: radial-gradient(ellipse 100% 80% at 50% 0%, #000 20%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse 100% 80% at 50% 0%, #000 20%, transparent 80%); }
+
+/* HEADER */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.head-in {
+  display: flex; align-items: center; justify-content: space-between;
+  height: var(--head-h); max-width: 1024px; margin: 0 auto; padding: 0 24px;
+}
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px; color: var(--text-bright); }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 28px; height: 28px; }
+.ver { font-family: var(--font-mono); font-size: 12px; padding: 2px 6px; border: 1px solid var(--border); border-radius: 12px; color: var(--text-muted); }
+nav { display: flex; gap: 16px; font-size: 14px; }
+nav a { color: var(--text); }
+nav a:hover { color: var(--blue); text-decoration: none; }
+nav .nav-cta { color: var(--accent); font-weight: 600; }
+
+/* HERO */
+.hero { padding: 80px 0 60px; text-align: center; border-bottom: 1px solid var(--border); }
+.hero-icon { width: 64px; height: 64px; margin: 0 auto 24px; display: block; }
+h1 { font-size: 40px; font-weight: 800; color: var(--text-bright); margin-bottom: 16px; letter-spacing: -0.5px; }
+h1 span { color: var(--text-muted); font-weight: 400; }
+.tagline { font-size: 18px; color: var(--text-muted); max-width: 600px; margin: 0 auto 32px; }
+.cta-row { display: flex; gap: 12px; justify-content: center; margin-bottom: 32px; }
+.btn {
+  display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 6px;
+  font-weight: 600; font-size: 14px; border: 1px solid rgba(240,246,252,0.1);
+  transition: 0.2s;
+}
+.btn:hover { text-decoration: none; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-ghost { background: var(--bg-alt); color: var(--text-bright); }
+.btn-ghost:hover { background: #30363d; }
+
+.badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.badge {
+  font-size: 12px; font-family: var(--font-mono); padding: 4px 10px;
+  background: var(--bg-alt); border: 1px solid var(--border); border-radius: 999px; color: var(--text);
+}
+
+/* TERMINAL */
+.terminal-sec { padding: 40px 0; background: transparent; }
+.term {
+  max-width: 720px; margin: 0 auto; background: rgba(1, 4, 9, 0.8);
+  border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+}
+.term-bar { padding: 10px 16px; background: var(--bg-alt); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+.tdot { width: 10px; height: 10px; border-radius: 50%; }
+.tdot.r { background: #ff5f56; } .tdot.y { background: #ffbd2e; } .tdot.g { background: #27c93f; }
+.term-title { margin-left: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+.term-tabs { display: flex; gap: 4px; padding: 8px 16px; background: #010409; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.ttab {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);
+  background: transparent; border: 1px solid transparent; padding: 4px 10px; border-radius: 4px; cursor: pointer;
+}
+.ttab:hover { color: var(--text); }
+.ttab.active { color: var(--text-bright); background: var(--bg-alt); border-color: var(--border); }
+.treplay { margin-left: auto; color: var(--text-muted); background: none; border: none; cursor: pointer; font-size: 14px; }
+.term-body {
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.6; padding: 16px;
+  height: 280px; overflow-y: auto; color: var(--text); white-space: pre-wrap;
+}
+.tl { min-height: 20px; }
+.prompt { color: var(--accent); }
+.caret { display: inline-block; width: 8px; height: 14px; background: var(--text); vertical-align: -2px; animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.tag.ok { color: var(--accent); }
+.tag.info { color: var(--blue); }
+
+/* SECTIONS */
+.sec { padding: 64px 0; border-bottom: 1px solid var(--border); }
+.sec-h { font-size: 24px; font-weight: 600; color: var(--text-bright); margin-bottom: 8px; text-align: center; }
+.sec-sub { color: var(--text-muted); text-align: center; margin-bottom: 40px; font-size: 15px; }
+
+/* FEATURES */
+.fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.fcard { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 24px; transition: border-color 0.2s; }
+.fcard:hover { border-color: var(--text-muted); }
+.fcard svg { width: 24px; height: 24px; color: var(--text-muted); margin-bottom: 16px; }
+.fcard h3 { font-size: 16px; font-weight: 600; color: var(--text-bright); margin-bottom: 8px; }
+.fcard p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.about-card, .who { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 24px; }
+.about-card h3, .who h3 { font-size: 16px; color: var(--text-bright); margin-bottom: 12px; }
+.about-card p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+.who ul { list-style: none; }
+.who li { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; display: flex; gap: 8px; }
+.who li::before { content: "✓"; color: var(--accent); font-weight: bold; }
+
+/* CHANGELOG */
+.cl-list { display: flex; flex-direction: column; gap: 12px; max-width: 800px; margin: 0 auto; }
+.cl-item { display: flex; align-items: flex-start; gap: 12px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 16px; font-size: 14px; }
+.cl-tag { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+.cl-tag.new { background: rgba(46,160,67,0.15); color: var(--accent); border: 1px solid rgba(46,160,67,0.3); }
+.cl-tag.imp { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+.cl-tag.fix { background: rgba(210,153,34,0.15); color: var(--amber); border: 1px solid rgba(210,153,34,0.3); }
+
+/* INSTALL */
+.install-box { max-width: 800px; margin: 0 auto; }
+.ptoggle { display: flex; gap: 8px; justify-content: center; margin-bottom: 20px; }
+.ptab { padding: 6px 16px; font-size: 14px; font-weight: 600; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; }
+.ptab.active { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue); }
+
+/* CODEBOX FIX: HEADER WITH COPY BUTTON */
+.codebox { position: relative; background: rgba(1, 4, 9, 0.8); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; backdrop-filter: blur(8px); }
+.codebox-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+.codebox-head span { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+.copy-btn { 
+  padding: 4px 12px; font-size: 12px; font-family: var(--font-sans); font-weight: 600;
+  background: #21262d; border: 1px solid rgba(240,246,252,0.1); border-radius: 4px; 
+  color: var(--text-bright); cursor: pointer; transition: 0.2s; 
+}
+.copy-btn:hover { background: #30363d; }
+.codebox pre { 
+  margin: 0; padding: 16px; overflow-x: auto; 
+  font-family: var(--font-mono); font-size: 13px; color: var(--text); 
+  white-space: pre-wrap; word-break: break-all; 
+}
+.install-notes { margin-top: 16px; font-size: 13px; color: var(--text-muted); }
+.install-notes p { margin-bottom: 8px; }
+
+footer { padding: 32px 24px; text-align: center; font-size: 13px; color: var(--text-muted); background: transparent; }
+
+@media (max-width: 768px) {
+  .head-in { flex-direction: column; height: auto; padding: 16px; gap: 16px; }
+  main { padding-top: 120px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .cl-item { flex-direction: column; gap: 8px; }
 }
 </style>
-<noscript><style>.rv{opacity:1;transform:none}.caret{display:none}</style></noscript>
 </head>
 <body>
 
-<!-- Gitflux mark: inline SVG, transparent tile — menyatu dengan background, glow di border -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- Background Parallax Elements -->
+<div class="bg" aria-hidden="true">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+  <div class="gridlay"></div>
+</div>
+
+<!-- Clean SVG Icons Definition -->
+<svg width="0" height="0" style="position:absolute">
   <defs>
-    <linearGradient id="gfBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7cc0ff"/>
-      <stop offset="50%" stop-color="#3f8cff"/>
-      <stop offset="100%" stop-color="#1e56e8"/>
-    </linearGradient>
-    <linearGradient id="gfBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7cc0ff" stop-opacity=".7"/>
-      <stop offset="50%" stop-color="#3f8cff" stop-opacity=".22"/>
-      <stop offset="100%" stop-color="#7cc0ff" stop-opacity=".55"/>
-    </linearGradient>
-    <symbol id="gitflux-mark" viewBox="0 0 64 64">
-      <rect x="1" y="1" width="62" height="62" rx="15" fill="#0a0f1c" fill-opacity=".6" stroke="url(#gfBorder)" stroke-width="1.6"/>
-      <path d="M45.5 19.5 32 11.7 14.5 21.8 14.5 42.2 32 52.3 45.5 44.5" fill="none" stroke="url(#gfBlue)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M27 27.6h14v-6.4L54.5 32 41 42.8v-6.4H27z" fill="url(#gfBlue)"/>
+    <symbol id="icon-mark" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="12" fill="#161b22"/>
+      <path d="M45.5 19.5 32 11.7 14.5 21.8 14.5 42.2 32 52.3 45.5 44.5" fill="none" stroke="#2ea043" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M27 27.6h14v-6.4L54.5 32 41 42.8v-6.4H27z" fill="#2ea043"/>
     </symbol>
+    <symbol id="icon-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="icon-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+    <symbol id="icon-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></symbol>
+    <symbol id="icon-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="icon-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
   </defs>
 </svg>
 
-<div class="bg" aria-hidden="true">
-  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
-  <div class="gridlay"></div><div class="grain"></div>
-</div>
-
 <header id="siteHead">
   <div class="head-in">
-    <a class="brand" href="#hero" aria-label="Gitflux home">
-      <span class="brand-logo"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#gitflux-mark"/></svg></span>
-      <span class="brand-name">Gitflux</span>
-      <span class="ver">v6.2.0</span>
+    <a class="brand" href="#">
+      <svg aria-hidden="true"><use href="#icon-mark"/></svg>
+      Gitflux <span class="ver">v6.2.0</span>
     </a>
-    <nav aria-label="Main navigation">
+    <nav>
       <a href="#features">Features</a>
       <a href="#about">About</a>
       <a href="#changelog">Changelog</a>
       <a href="#install" class="nav-cta">Install</a>
-      <span class="nav-sep" aria-hidden="true"></span>
       <a href="https://github.com/AhriDeValiente/Gitflux" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://github.com/AhriDeValiente/Gitflux#readme" target="_blank" rel="noopener">Documentation ↗</a>
-      <a href="https://github.com/AhriDeValiente/Gitflux/releases" target="_blank" rel="noopener">Releases ↗</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- HERO -->
-  <section class="hero" id="hero">
+  <section class="hero">
     <div class="wrap">
-      <div class="hero-logo-wrap">
-        <div class="hero-logo">
-          <svg class="logo-svg" viewBox="0 0 64 64" role="img" aria-label="Gitflux logo"><use href="#gitflux-mark"/></svg>
-        </div>
-      </div>
-      <h1 class="wordmark"><span class="git">Git</span><span class="flux">flux</span></h1>
-      <p class="tagline">GitHub CLI Assistant for Termux &amp; Linux — deploy, back up, and manage repos with a single command.</p>
+      <svg class="hero-icon" aria-hidden="true"><use href="#icon-mark"/></svg>
+      <h1>Gitflux <span>for Termux &amp; Linux</span></h1>
+      <p class="tagline">GitHub CLI assistant for mobile developers. Deploy, back up, and manage repos with a single command.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#install">⬇ Quick Install</a>
-        <a class="btn btn-ghost" href="https://github.com/AhriDeValiente/Gitflux" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn btn-primary" href="#install">Quick Install</a>
+        <a class="btn btn-ghost" href="https://github.com/AhriDeValiente/Gitflux" target="_blank" rel="noopener">View Source</a>
       </div>
-      <ul class="badges">
-        <li><span class="dot" aria-hidden="true"></span>v6.2.0 Stable</li>
-        <li>🔒 Strict Input Validation</li>
-        <li>🛡️ Sensitive-File Guard</li>
-        <li>🌐 Bilingual EN/ID</li>
-        <li>📦 35+ Features</li>
-        <li>🐧 Linux · macOS · Termux</li>
-      </ul>
+      <div class="badges">
+        <span class="badge">v6.2.0 Stable</span>
+        <span class="badge">Strict Input Validation</span>
+        <span class="badge">Sensitive-File Guard</span>
+        <span class="badge">35+ Features</span>
+      </div>
     </div>
   </section>
 
-  <!-- TERMINAL DEMO -->
-  <section class="terminal-sec" aria-label="Live terminal demo">
+  <section class="terminal-sec">
     <div class="wrap">
-      <div class="term rv">
+      <div class="term">
         <div class="term-bar">
           <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
           <span class="term-title">Termux — gitflux</span>
         </div>
-        <div class="term-tabs" role="tablist" aria-label="Demo scenes">
-          <button class="ttab active" data-scene="0" role="tab" aria-selected="true">deploy</button>
-          <button class="ttab" data-scene="1" role="tab" aria-selected="false">backup</button>
-          <button class="ttab" data-scene="2" role="tab" aria-selected="false">help</button>
-          <button class="treplay" id="termReplay" title="Replay demo" aria-label="Replay demo">⟳</button>
+        <div class="term-tabs" role="tablist">
+          <button class="ttab active" data-scene="0">deploy</button>
+          <button class="ttab" data-scene="1">backup</button>
+          <button class="ttab" data-scene="2">help</button>
+          <button class="treplay" id="termReplay" title="Replay demo">⟳</button>
         </div>
-        <div class="term-body" id="termBody" aria-live="polite">
-          <div class="tl"><span class="prompt">~ $</span> <span class="cmd">gitflux deploy "fix: login bug"</span></div>
-          <div class="tl out"><span class="tag info">[INFO]</span> Deploy to branch 'main'...</div>
-          <div class="tl out"><span class="tag ok">[OK]</span> Files staged.</div>
-          <div class="tl out"><span class="tag ok">[OK]</span> Commit: fix: login bug</div>
-          <div class="tl out"><span class="tag info">[INFO]</span> Pulling latest changes...</div>
-          <div class="tl out"><span class="tag ok">[OK]</span> Pull successful.</div>
-          <div class="tl out"><span class="tag info">[INFO]</span> Pushing to remote...</div>
-          <div class="tl out"><span class="tag ok">[OK]</span> Push successful.</div>
-          <div class="tl out"><span class="tag ok">[OK]</span> Deploy finished.</div>
-        </div>
+        <div class="term-body" id="termBody"></div>
       </div>
     </div>
   </section>
 
-  <!-- FEATURES -->
   <section class="sec" id="features">
     <div class="wrap">
-      <h2 class="sec-h rv">✨ Key Features</h2>
-      <p class="sec-sub rv">Everything you need for a fast, safe Git workflow — from one-command deploys to guarded commits.</p>
+      <h2 class="sec-h">Key Features</h2>
+      <p class="sec-sub">A fast, safe Git workflow — right from your terminal.</p>
       <div class="fgrid">
-        <article class="fcard rv"><div class="ficon">🚀</div><h3>One-Command Deploy</h3><p>Stage, commit, pull with rebase, and push in a single command. Works on the current branch and never force-pushes.</p></article>
-        <article class="fcard rv"><div class="ficon">💾</div><h3>Back Up All Repos</h3><p>Back up all your GitHub repositories to a local folder in parallel (up to 4 jobs at a time).</p></article>
-        <article class="fcard rv"><div class="ficon">⏪</div><h3>Undo Anything</h3><p>Undo a commit, restore a file, or reset everything — with a safety confirmation.</p></article>
-        <article class="fcard rv"><div class="ficon">🔄</div><h3>Daemon Auto-Sync</h3><p>Auto-sync every N seconds with a per-repo lock (start/stop/status/restart) so it never runs twice.</p></article>
-        <article class="fcard rv"><div class="ficon">🔒</div><h3>Strict Input Validation</h3><p>Control characters are rejected; branch/tag names go through <code>git check-ref-format</code>; URLs must be https/ssh/git@. Commit messages stay flexible.</p></article>
-        <article class="fcard rv"><div class="ficon">🛡️</div><h3>Sensitive-File Guard</h3><p>Files like <code>.env</code>, <code>*.pem</code>, <code>*.key</code>, and SSH keys trigger a warning before commit and are refused for gists.</p></article>
-        <article class="fcard rv"><div class="ficon">🖥️</div><h3>Adaptive Help</h3><p>Fits your terminal width, uses a pager, supports <code>NO_COLOR</code>, and can be opened by section: <code>gitflux help github</code>.</p></article>
-        <article class="fcard rv"><div class="ficon">🌐</div><h3>Bilingual (EN/ID)</h3><p>English by default, Indonesian on demand. Switch with <code>export GITFLUX_LANG=id</code>.</p></article>
+        <article class="fcard">
+          <svg><use href="#icon-rocket"/></svg>
+          <h3>One-Command Deploy</h3>
+          <p>Stage, commit, pull with rebase, and push in a single command. Works on the current branch and never force-pushes.</p>
+        </article>
+        <article class="fcard">
+          <svg><use href="#icon-db"/></svg>
+          <h3>Back Up All Repos</h3>
+          <p>Back up all your GitHub repositories to a local folder in parallel (up to 4 jobs at a time).</p>
+        </article>
+        <article class="fcard">
+          <svg><use href="#icon-undo"/></svg>
+          <h3>Undo Anything</h3>
+          <p>Undo a commit, restore a file, or reset everything — with a safety confirmation.</p>
+        </article>
+        <article class="fcard">
+          <svg><use href="#icon-sync"/></svg>
+          <h3>Daemon Auto-Sync</h3>
+          <p>Auto-sync every N seconds with a per-repo lock (start/stop/status/restart) so it never runs twice.</p>
+        </article>
+        <article class="fcard">
+          <svg><use href="#icon-shield"/></svg>
+          <h3>Strict Validation</h3>
+          <p>Control characters are rejected; branch/tag names go through <code>git check-ref-format</code>; URLs must be https/ssh/git@.</p>
+        </article>
+        <article class="fcard">
+          <svg><use href="#icon-lock"/></svg>
+          <h3>Sensitive-File Guard</h3>
+          <p>Files like <code>.env</code>, <code>*.pem</code>, <code>*.key</code> trigger a warning before commit and are refused for gists.</p>
+        </article>
+        <article class="fcard">
+          <svg><use href="#icon-monitor"/></svg>
+          <h3>Adaptive Help</h3>
+          <p>Fits your terminal width, uses a pager, supports <code>NO_COLOR</code>, and can be opened by section.</p>
+        </article>
+        <article class="fcard">
+          <svg><use href="#icon-globe"/></svg>
+          <h3>Bilingual (EN/ID)</h3>
+          <p>English by default, Indonesian on demand. Switch with <code>export GITFLUX_LANG=id</code>.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
   <section class="sec" id="about">
     <div class="wrap">
-      <h2 class="sec-h rv">About Gitflux</h2>
-      <p class="sec-sub rv">Built for mobile developers, at home on any terminal.</p>
+      <h2 class="sec-h">About Gitflux</h2>
+      <p class="sec-sub">Built for mobile developers, at home on any terminal.</p>
       <div class="about-grid">
-        <div class="about-card rv">
+        <div class="about-card">
           <h3>Why Gitflux?</h3>
-          <p>Gitflux is a GitHub CLI assistant built for Termux and Linux users who want to automate everyday Git operations without having to memorize dozens of commands. A great fit for mobile developers who manage GitHub repositories directly from an Android device. It also runs on macOS, and partially on Windows (Git Bash / MSYS2 / Cygwin).</p>
+          <p>Gitflux is a GitHub CLI assistant built for Termux and Linux users who want to automate everyday Git operations without having to memorize dozens of commands. A great fit for mobile developers who manage GitHub repositories directly from an Android device. It also runs on macOS.</p>
         </div>
-        <div class="who rv">
+        <div class="who">
           <h3>Who is it for?</h3>
           <ul>
             <li>Developers working in Termux / Android</li>
@@ -350,42 +350,42 @@ footer .copy{font-size:12.5px;opacity:.75}
     </div>
   </section>
 
-  <!-- CHANGELOG -->
   <section class="sec" id="changelog">
     <div class="wrap">
-      <h2 class="sec-h rv">📋 Changelog</h2>
-      <div class="cl-head rv"><span class="cl-ver">v6.2.0 — latest stable</span></div>
+      <h2 class="sec-h">Changelog</h2>
+      <p class="sec-sub">Latest updates in v6.2.0</p>
       <div class="cl-list">
-        <div class="cl-item new rv"><span class="cl-tag new">NEW</span><span>Adaptive help: fits the terminal width, uses a <code>less</code> pager, supports <code>NO_COLOR</code>, has help sections (<code>gitflux help &lt;section&gt;</code>), and a <code>GITFLUX_NOPAGER</code> option.</span></div>
-        <div class="cl-item new rv"><span class="cl-tag new">NEW</span><span>Sensitive-file detection (<code>.env</code>, <code>*.pem</code>, <code>*.key</code>, SSH keys, etc.) when staging, and refusal when creating gists.</span></div>
-        <div class="cl-item rv"><span class="cl-tag imp">IMPROVED</span><span>Input validation is now strict and type-specific: control characters, branch/tag names (<code>git check-ref-format</code>), commit revisions, URLs (https/ssh/git@), numbers, and IDs. Characters like <code>$</code> are still fine in commit messages.</span></div>
-        <div class="cl-item rv"><span class="cl-tag imp">IMPROVED</span><span><code>deploy</code>, <code>push</code>, <code>pull</code>, and <code>sync</code> only run on the current branch, require <code>origin</code>, and refuse to run while a rebase/merge is in progress.</span></div>
-        <div class="cl-item rv"><span class="cl-tag imp">IMPROVED</span><span>The daemon now has <code>start|stop|status|restart</code> subcommands, a per-repo lock (stale locks are cleaned up automatically), and runs non-interactively.</span></div>
-        <div class="cl-item rv"><span class="cl-tag imp">IMPROVED</span><span><code>config set</code> uses a key allowlist and a <code>--local</code> option; <code>keygen</code> won't overwrite an existing key unless <code>--force</code> is used (the old key is backed up); remote URLs are masked in output.</span></div>
-        <div class="cl-item rv"><span class="cl-tag imp">IMPROVED</span><span><code>squash</code> validates the commit count and requires a clean working tree; <code>reset hard</code> requires an explicit target; <code>merge</code> supports <code>--no-ff</code> / <code>--squash</code>; <code>clone</code> supports <code>--depth</code> / <code>--branch</code>; <code>webhook</code> retries up to 3 times.</span></div>
-        <div class="cl-item fix rv"><span class="cl-tag fix">FIX</span><span><code>fail()</code> now writes to <code>stderr</code> so errors don't mix with stdout; <code>cmd_init</code> uses <code>git -C</code> instead of <code>cd</code> in a subshell.</span></div>
+        <div class="cl-item"><span class="cl-tag new">NEW</span><span>Adaptive help: fits the terminal width, uses a pager, supports <code>NO_COLOR</code>, and a <code>GITFLUX_NOPAGER</code> option.</span></div>
+        <div class="cl-item"><span class="cl-tag new">NEW</span><span>Sensitive-file detection (<code>.env</code>, <code>*.pem</code>, <code>*.key</code>) when staging, and refusal when creating gists.</span></div>
+        <div class="cl-item"><span class="cl-tag imp">IMPROVED</span><span>Input validation is now strict and type-specific. Characters like <code>$</code> are still fine in commit messages.</span></div>
+        <div class="cl-item"><span class="cl-tag imp">IMPROVED</span><span><code>deploy</code>, <code>push</code>, <code>pull</code>, and <code>sync</code> only run on the current branch, require <code>origin</code>, and refuse to run during a rebase.</span></div>
+        <div class="cl-item"><span class="cl-tag fix">FIX</span><span><code>fail()</code> now writes to <code>stderr</code> so errors don't mix with stdout; <code>cmd_init</code> uses <code>git -C</code>.</span></div>
       </div>
     </div>
   </section>
 
-  <!-- INSTALL -->
-  <section class="sec" id="install">
+  <section class="sec" id="install" style="border-bottom: none;">
     <div class="wrap">
-      <h2 class="sec-h rv">⚡ Quick Install</h2>
-      <p class="sec-sub rv">One line, and you're ready to deploy.</p>
-      <div class="install-box rv">
-        <div class="ptoggle" role="tablist" aria-label="Install platform">
-          <button class="ptab active" data-plat="termux" role="tab" aria-selected="true">Termux</button>
-          <button class="ptab" data-plat="linux" role="tab" aria-selected="false">Linux · macOS</button>
+      <h2 class="sec-h">Quick Install</h2>
+      <p class="sec-sub">One line, and you're ready to deploy.</p>
+      <div class="install-box">
+        <div class="ptoggle">
+          <button class="ptab active" data-plat="termux">Termux</button>
+          <button class="ptab" data-plat="linux">Linux · macOS</button>
         </div>
+        
+        <!-- PERBAIKAN: Codebox dengan header untuk tombol Copy -->
         <div class="codebox">
-          <button class="copy-btn" id="copyBtn" aria-label="Copy install command">Copy</button>
-          <pre><code id="installCode">curl -sL https://raw.githubusercontent.com/AhriDeValiente/Gitflux/main/Gitflux.sh -o $PREFIX/bin/gitflux &amp;&amp; chmod +x $PREFIX/bin/gitflux &amp;&amp; gitflux setup</code></pre>
+          <div class="codebox-head">
+            <span>bash</span>
+            <button class="copy-btn" id="copyBtn">Copy</button>
+          </div>
+          <pre><code id="installCode"></code></pre>
         </div>
+        
         <div class="install-notes">
           <p>Then type <code>gitflux help</code> to see all commands.</p>
-          <p id="linuxNote" hidden>On Linux/macOS without <code>$PREFIX</code>, the command targets <code>/usr/local/bin</code> — run it with <code>sudo</code> if that folder is not writable.</p>
-          <p><code>gitflux setup</code> installs <code>git</code>, <code>gh</code>, <code>curl</code>, and <code>openssh</code>.</p>
+          <p id="linuxNote" hidden>On Linux/macOS, run with <code>sudo</code> if <code>/usr/local/bin</code> is not writable.</p>
         </div>
       </div>
     </div>
@@ -393,13 +393,7 @@ footer .copy{font-size:12.5px;opacity:.75}
 </main>
 
 <footer>
-  <div class="f-links">
-    <span class="foot-logo"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#gitflux-mark"/></svg></span>
-    Made by <a href="https://github.com/AhriDeValiente" target="_blank" rel="noopener">AhriDeValiente</a> •
-    License <a href="https://github.com/AhriDeValiente/Gitflux/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> •
-    <a href="https://github.com/AhriDeValiente/Gitflux" target="_blank" rel="noopener">GitHub</a>
-  </div>
-  <div class="copy">© 2026 Gitflux. All rights reserved.</div>
+  <p>Made by <a href="https://github.com/AhriDeValiente" target="_blank" rel="noopener">AhriDeValiente</a> • License MIT • <a href="https://github.com/AhriDeValiente/Gitflux" target="_blank" rel="noopener">GitHub</a></p>
 </footer>
 
 <script>
@@ -407,38 +401,7 @@ footer .copy{font-size:12.5px;opacity:.75}
 "use strict";
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* header height -> anchor offset */
-var head = document.getElementById("siteHead");
-function setH(){ document.documentElement.style.setProperty("--head-h", head.offsetHeight + "px"); }
-setH();
-window.addEventListener("resize", setH);
-
-/* scroll reveal */
-if ("IntersectionObserver" in window && !reduce) {
-  var ro = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); ro.unobserve(e.target); } });
-  }, { threshold: .12 });
-  document.querySelectorAll(".rv").forEach(function(el){ ro.observe(el); });
-} else {
-  document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
-}
-
-/* active nav state */
-if ("IntersectionObserver" in window) {
-  var links = {};
-  document.querySelectorAll('nav a[href^="#"]').forEach(function(a){ links[a.getAttribute("href").slice(1)] = a; });
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if (e.isIntersecting) {
-        Object.keys(links).forEach(function(k){ links[k].classList.remove("active"); });
-        if (links[e.target.id]) links[e.target.id].classList.add("active");
-      }
-    });
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  document.querySelectorAll("main section[id]").forEach(function(s){ io.observe(s); });
-}
-
-/* ---------- terminal demo engine ---------- */
+/* Terminal Demo Logic */
 var scenes = [
   { cmd: 'gitflux deploy "fix: login bug"', out: [
     ["info", "Deploy to branch 'main'..."],
@@ -456,20 +419,22 @@ var scenes = [
   ]},
   { cmd: "gitflux help", out: [
     ["head", "Gitflux v6.2.0 — GitHub CLI Assistant"],
-    ["dim", "Usage: gitflux <command> [args] | gitflux help <section>"],
-    ["dim", "Sections: basic branch history github auto setup"],
-    ["sep", "── BASIC COMMANDS ──────────────────────"],
+    ["dim", "Usage: gitflux <command> [args]"],
+    ["sep", "── BASIC COMMANDS ──"],
     ["row", 'deploy "msg" [branch]   Stage, commit, push'],
     ["row", "push [branch]           Push to remote"],
     ["row", "pull [branch]           Pull from remote"],
     ["dim", "..."]
   ]}
 ];
+
 var body = document.getElementById("termBody");
-var tabs = Array.prototype.slice.call(document.querySelectorAll(".ttab"));
+var tabs = document.querySelectorAll(".ttab");
 var run = 0, current = 0;
+
 function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 function scrollEnd(){ body.scrollTop = body.scrollHeight; }
+
 function promptLine(){
   var d = document.createElement("div"); d.className = "tl";
   var p = document.createElement("span"); p.className = "prompt"; p.textContent = "~ $";
@@ -479,51 +444,55 @@ function promptLine(){
   body.appendChild(d); scrollEnd();
   return { c: c, car: car };
 }
+
 function outLine(kind, text){
   var d = document.createElement("div"); d.className = "tl out " + kind;
   if (kind === "ok" || kind === "info") {
     var t = document.createElement("span"); t.className = "tag " + kind;
     t.textContent = kind === "ok" ? "[OK]" : "[INFO]";
     d.appendChild(t); d.appendChild(document.createTextNode(" " + text));
-  } else { d.textContent = text; }
+  } else { 
+    d.textContent = text; 
+  }
   body.appendChild(d); scrollEnd();
 }
+
 function play(i){
   current = i;
   var id = ++run;
   tabs.forEach(function(b){
-    var on = +b.dataset.scene === i;
-    b.classList.toggle("active", on);
-    b.setAttribute("aria-selected", on ? "true" : "false");
+    b.classList.toggle("active", +b.dataset.scene === i);
   });
   body.innerHTML = "";
   var s = scenes[i];
   var pl = promptLine();
+  
   if (reduce) {
     pl.c.textContent = s.cmd; pl.car.remove();
     s.out.forEach(function(o){ outLine(o[0], o[1]); });
     return;
   }
+
   (async function(){
-    await sleep(400); if (id !== run) return;
+    await sleep(300); if (id !== run) return;
     for (var k = 0; k < s.cmd.length; k++) {
       pl.c.textContent += s.cmd[k]; scrollEnd();
-      await sleep(26 + Math.random() * 42); if (id !== run) return;
+      await sleep(20 + Math.random() * 30); if (id !== run) return;
     }
-    await sleep(320); if (id !== run) return;
+    await sleep(400); if (id !== run) return;
     pl.car.remove();
+    
     for (var j = 0; j < s.out.length; j++) {
       outLine(s.out[j][0], s.out[j][1]);
-      await sleep(s.out[j][0] === "ok" || s.out[j][0] === "info" ? 240 : 130);
+      await sleep(s.out[j][0] === "ok" || s.out[j][0] === "info" ? 200 : 100);
       if (id !== run) return;
     }
-    await sleep(3400); if (id !== run) return;
-    body.classList.add("fade");
-    await sleep(340); if (id !== run) return;
-    body.classList.remove("fade");
+    
+    await sleep(4000); if (id !== run) return;
     play((i + 1) % scenes.length);
   })();
 }
+
 tabs.forEach(function(b){ b.addEventListener("click", function(){ play(+b.dataset.scene); }); });
 document.getElementById("termReplay").addEventListener("click", function(){ play(current); });
 document.addEventListener("visibilitychange", function(){
@@ -531,48 +500,30 @@ document.addEventListener("visibilitychange", function(){
 });
 play(0);
 
-/* ---------- install: platform toggle + copy ---------- */
+/* Install Logic */
 var commands = {
   termux: "curl -sL https://raw.githubusercontent.com/AhriDeValiente/Gitflux/main/Gitflux.sh -o $PREFIX/bin/gitflux && chmod +x $PREFIX/bin/gitflux && gitflux setup",
   linux: "curl -sL https://raw.githubusercontent.com/AhriDeValiente/Gitflux/main/Gitflux.sh -o /usr/local/bin/gitflux && chmod +x /usr/local/bin/gitflux && gitflux setup"
 };
 var codeEl = document.getElementById("installCode");
 var linuxNote = document.getElementById("linuxNote");
-var ptabs = Array.prototype.slice.call(document.querySelectorAll(".ptab"));
-ptabs.forEach(function(b){
-  b.addEventListener("click", function(){
-    ptabs.forEach(function(x){
-      var on = x === b;
-      x.classList.toggle("active", on);
-      x.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    codeEl.textContent = commands[b.dataset.plat];
-    linuxNote.hidden = b.dataset.plat !== "linux";
-  });
-});
-var copyBtn = document.getElementById("copyBtn");
-var copyTimer = null;
-function fallbackCopy(t){
-  var ta = document.createElement("textarea");
-  ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.focus(); ta.select(); ta.setSelectionRange(0, t.length);
-  var ok = false;
-  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-  ta.remove();
-  return ok;
+var ptabs = document.querySelectorAll(".ptab");
+
+function updateInstall(plat) {
+  ptabs.forEach(function(x){ x.classList.toggle("active", x.dataset.plat === plat); });
+  codeEl.textContent = commands[plat];
+  linuxNote.hidden = plat !== "linux";
 }
+ptabs.forEach(function(b){ b.addEventListener("click", function(){ updateInstall(b.dataset.plat); }); });
+updateInstall("termux");
+
+var copyBtn = document.getElementById("copyBtn");
 copyBtn.addEventListener("click", function(){
   var text = codeEl.textContent;
-  function done(ok){
-    copyBtn.textContent = ok ? "✓ Copied" : "Copy failed";
-    copyBtn.classList.toggle("done", ok);
-    clearTimeout(copyTimer);
-    copyTimer = setTimeout(function(){ copyBtn.textContent = "Copy"; copyBtn.classList.remove("done"); }, 1800);
-  }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
-  } else { done(fallbackCopy(text)); }
+  navigator.clipboard.writeText(text).then(function(){
+    copyBtn.textContent = "✓ Copied";
+    setTimeout(function(){ copyBtn.textContent = "Copy"; }, 2000);
+  });
 });
 })();
 </script>
